@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{font-family:Tahoma,sans-serif;background:#f3f6fa;color:#17263a;padding:20px}
+section{background:white;border-radius:16px;padding:20px;margin:16px 0}
+button{background:#168bd2;color:white;border:0;border-radius:10px;padding:12px 18px;font-size:16px}
+</style>
+</head>
+<body>
+<h2>🛒 فروشگاه آزمایشی</h2>
+<section>
+<h3>🎁 محصول نمونه</h3>
+<p>قیمت: ۱۰۰٬۰۰۰ تومان</p>
+<button onclick="change(1)">افزودن به سبد</button>
+</section>
+<section>
+<h3>سبد خرید</h3>
+<button onclick="change(-1)">−</button>
+<span id="qty">۰</span>
+<button onclick="change(1)">+</button>
+<p id="total">مجموع: ۰ تومان</p>
+<button onclick="order()">ثبت سفارش آزمایشی</button>
+<p id="msg"></p>
+</section>
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+let count = 0;
+const fa = n => n.toLocaleString("fa-IR");
+function change(n){
+  count = Math.max(0, count+n);
+  document.getElementById("qty").textContent = fa(count);
+  document.getElementById("total").textContent =
+    "مجموع: "+fa(count*100000)+" تومان";
+  document.getElementById("msg").textContent = "";
+}
+function order(){
+  document.getElementById("msg").textContent =
+    count ? "سفارش آزمایشی آماده است؛ هنوز ارسال نشده." :
+    "سبد خرید خالی است.";
+}
+</script>
+</body>
+</html>
