@@ -38,11 +38,38 @@ function change(n){
     "مجموع: "+fa(count*100000)+" تومان";
   document.getElementById("msg").textContent = "";
 }
-function order(){
-  document.getElementById("msg").textContent =
-    count ? "سفارش آزمایشی آماده است؛ هنوز ارسال نشده." :
-    "سبد خرید خالی است.";
+async function order(){
+  if (!count) {
+    document.getElementById("msg").textContent = "سبد خرید خالی است.";
+    return;
+  }
+
+  document.getElementById("msg").textContent = "در حال ارسال سفارش...";
+
+  try {
+    const response = await fetch(
+      "https://telegram-shop-orders.lifeonline1361.workers.dev/",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          product: "محصول آزمایشی",
+          quantity: count,
+          total: count * 100000
+        })
+      }
+    );
+
+    if (!response.ok) throw new Error("ارسال ناموفق");
+
+    document.getElementById("msg").textContent = "سفارش با موفقیت ارسال شد.";
+  } catch (error) {
+    document.getElementById("msg").textContent = "ارسال سفارش ناموفق بود؛ دوباره تلاش کن.";
+  }
 }
+
 </script>
 </body>
 </html>
