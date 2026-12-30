@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 body{font-family:Tahoma,sans-serif;background:#f3f6fa;color:#17263a;padding:16px;margin:0}
@@ -58,7 +58,7 @@ header{margin:0 -14px 16px;background:#0758c7;color:white;padding:18px 16px;font
   <p id="emptyCategory" hidden>هنوز محصولی در این دسته اضافه نشده است.</p>
   <div class="products">
     <section data-category="men">
-      <img class="product-image" src="file_00000000c56092108dac135d56331115.png" alt="شورت مردانه">
+      <img loading="lazy" decoding="async" class="product-image" src="file_00000000c56092108dac135d56331115.png" alt="شورت مردانه">
       <h3>شورت مردانه</h3>
       <p class="price">قیمت: ۵۰۰٬۰۰۰ تومان</p>
       <div class="controls">
@@ -68,7 +68,7 @@ header{margin:0 -14px 16px;background:#0758c7;color:white;padding:18px 16px;font
       </div>
     </section>
     <section data-category="women">
-      <img class="product-image" src="women-brief.jpg?v=3" alt="شورت زنانه">
+      <img loading="lazy" decoding="async" class="product-image" src="women-brief.jpg?v=3" alt="شورت زنانه">
       <h3>شورت زنانه</h3>
       <p class="price">قیمت: ۶۰۰٬۰۰۰ تومان</p>
       <div class="controls">
@@ -105,7 +105,7 @@ function showCategory(category){
  if(category==="clothing"){
   document.getElementById("subView").hidden=false;
   document.getElementById("subTitle").textContent="پوشاک";
-  document.getElementById("subCards").innerHTML='<div class="category-card" onclick="showCategory(\'men\')"><img src="file_00000000c56092108dac135d56331115.png"><strong>شورت مردانه</strong></div><div class="category-card" onclick="showCategory(\'women\')"><img src="women-brief.jpg?v=3"><strong>شورت زنانه</strong></div>';
+  document.getElementById("subCards").innerHTML='<div class="category-card" onclick="showCategory(\'men\')"><img loading="lazy" decoding="async" src="file_00000000c56092108dac135d56331115.png"><strong>شورت مردانه</strong></div><div class="category-card" onclick="showCategory(\'women\')"><img loading="lazy" decoding="async" src="women-brief.jpg?v=3"><strong>شورت زنانه</strong></div>';
   return;
  }
  document.getElementById("productView").hidden=false;
