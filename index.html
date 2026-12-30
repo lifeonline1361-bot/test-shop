@@ -89,8 +89,8 @@ header{margin:0 -14px 16px;background:#0758c7;color:white;padding:18px 16px;font
 </section>
 
 <script>
-const tg = window.Telegram?.WebApp;
-tg?.ready();
+let tg;
+document.addEventListener("DOMContentLoaded",()=>{tg=window.Telegram?.WebApp;tg?.ready();});
 const products = [
   {name:"شورت مردانه",price:500000,count:0,category:"men"},
   {name:"شورت زنانه",price:600000,count:0,category:"women"}
