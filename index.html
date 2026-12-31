@@ -120,6 +120,11 @@ function showCategory(category){
   document.getElementById("subView").hidden=false;
   document.getElementById("subTitle").textContent="لوازم آرایشی بهداشتی";
   document.getElementById("subCards").innerHTML='<div class="category-card" onclick="showCategory(\'beautyWomen\')"><span class="cat-icon">🧴</span><strong>خانم‌ها</strong></div><div class="category-card" onclick="showCategory(\'beautyMen\')"><span class="cat-icon">🪒</span><strong>آقایان</strong></div><div class="category-card" onclick="showCategory(\'beautyGeneral\')"><span class="cat-icon">🧼</span><strong>عمومی</strong></div>';
+  document.querySelectorAll("#subCards .category-card").forEach(card=>{
+   const action=card.getAttribute("onclick")||"";
+   const file=action.includes("beautyWomen")?"accessory-women.webp":action.includes("beautyMen")?"accessory-men.webp":null;
+   if(file){const img=document.createElement("img");img.src=file;img.alt=action.includes("beautyWomen")?"خانم‌ها":"آقایان";card.querySelector(".cat-icon").replaceWith(img);}
+  });
   return;
  }
  if(category==="beautyGeneral"){
