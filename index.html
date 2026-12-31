@@ -98,11 +98,17 @@ const products = [
 ];
 const fa = n => n.toLocaleString("fa-IR");
 
-const names={clothing:"پوشاک",accessories:"اکسسوری",mobile:"لوازم جانبی موبایل",beauty:"آرایشی بهداشتی",men:"شورت مردانه",women:"شورت زنانه"};
+const names={clothing:"پوشاک",accessories:"اکسسوری",mobile:"لوازم جانبی موبایل",beauty:"آرایشی بهداشتی",men:"شورت مردانه",women:"شورت زنانه",beautyWomen:"خانم‌ها",beautyMen:"مردانه"};
 function showCategory(category){
  document.getElementById("categoryView").hidden=true;
  document.getElementById("subView").hidden=true;
  document.getElementById("productView").hidden=true;
+ if(category==="beauty"){
+  document.getElementById("subView").hidden=false;
+  document.getElementById("subTitle").textContent="لوازم آرایشی بهداشتی";
+  document.getElementById("subCards").innerHTML='<div class="category-card" onclick="showCategory(\'beautyWomen\')"><span class="cat-icon">🧴</span><strong>خانم‌ها</strong></div><div class="category-card" onclick="showCategory(\'beautyMen\')"><span class="cat-icon">🪒</span><strong>مردانه</strong></div>';
+  return;
+ }
  if(category==="clothing"){
   document.getElementById("subView").hidden=false;
   document.getElementById("subTitle").textContent="پوشاک";
@@ -112,7 +118,19 @@ function showCategory(category){
  document.getElementById("productView").hidden=false;
  document.getElementById("categoryTitle").textContent=names[category];
  document.querySelectorAll("#productView section[data-category]").forEach(card=>{card.hidden=card.dataset.category!==category;});
- document.getElementById("emptyCategory").hidden=(category==="men"||category==="women");
+ document.querySelectorAll("#productView .new-beauty").forEach(card=>card.remove());
+ if(category==="beautyWomen"||category==="beautyMen"){
+  const list=category==="beautyWomen"?["تیغ اصلاح ابرو و صورت","تیغ اصلاح زنانه"]:["تیغ اصلاح مردانه"];
+  const container=document.querySelector("#productView .products");
+  list.forEach(name=>{
+   const card=document.createElement("section");card.className="new-beauty";
+   const icon=document.createElement("div");icon.className="product-image";icon.style.cssText="display:grid;place-items:center;font-size:64px";icon.textContent="🪒";
+   const title=document.createElement("h3");title.textContent=name;
+   const price=document.createElement("p");price.className="price";price.textContent="قیمت: به‌زودی";
+   card.append(icon,title,price);container.appendChild(card);
+  });
+ }
+ document.getElementById("emptyCategory").hidden=(category==="men"||category==="women"||category==="beautyWomen"||category==="beautyMen");
 }
 function showCategories(){
  document.getElementById("productView").hidden=true;
