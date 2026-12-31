@@ -98,11 +98,17 @@ const products = [
 ];
 const fa = n => n.toLocaleString("fa-IR");
 
-const names={clothing:"پوشاک",accessories:"اکسسوری",mobile:"لوازم جانبی موبایل",beauty:"آرایشی بهداشتی",men:"شورت مردانه",women:"شورت زنانه",beautyWomen:"خانم‌ها",beautyMen:"آقایان",beautyGeneral:"عمومی",toothbrush:"مسواک",toothpaste:"خمیر دندان",accessoryMen:"آقایان",accessoryWomen:"بانوان"};
+const names={clothing:"پوشاک",accessories:"اکسسوری",mobile:"لوازم جانبی موبایل",beauty:"آرایشی بهداشتی",men:"شورت مردانه",women:"شورت زنانه",beautyWomen:"خانم‌ها",beautyMen:"آقایان",beautyGeneral:"عمومی",toothbrush:"مسواک",toothpaste:"خمیر دندان",accessoryMen:"آقایان",accessoryWomen:"بانوان",charger:"شارژر",cable:"کابل شارژر",headset:"هندزفری"};
 function showCategory(category){
  document.getElementById("categoryView").hidden=true;
  document.getElementById("subView").hidden=true;
  document.getElementById("productView").hidden=true;
+ if(category==="mobile"){
+  document.getElementById("subView").hidden=false;
+  document.getElementById("subTitle").textContent="لوازم جانبی موبایل";
+  document.getElementById("subCards").innerHTML='<div class="category-card" onclick="showCategory(\'charger\')"><span class="cat-icon">🔌</span><strong>شارژر</strong></div><div class="category-card" onclick="showCategory(\'cable\')"><span class="cat-icon">🔋</span><strong>کابل شارژر</strong></div><div class="category-card" onclick="showCategory(\'headset\')"><span class="cat-icon">🎧</span><strong>هندزفری</strong></div>';
+  return;
+ }
  if(category==="accessories"){
   document.getElementById("subView").hidden=false;
   document.getElementById("subTitle").textContent="اکسسوری";
