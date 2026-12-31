@@ -98,11 +98,17 @@ const products = [
 ];
 const fa = n => n.toLocaleString("fa-IR");
 
-const names={clothing:"پوشاک",accessories:"اکسسوری",mobile:"لوازم جانبی موبایل",beauty:"آرایشی بهداشتی",men:"شورت مردانه",women:"شورت زنانه",beautyWomen:"خانم‌ها",beautyMen:"آقایان",beautyGeneral:"عمومی",toothbrush:"مسواک",toothpaste:"خمیر دندان"};
+const names={clothing:"پوشاک",accessories:"اکسسوری",mobile:"لوازم جانبی موبایل",beauty:"آرایشی بهداشتی",men:"شورت مردانه",women:"شورت زنانه",beautyWomen:"خانم‌ها",beautyMen:"آقایان",beautyGeneral:"عمومی",toothbrush:"مسواک",toothpaste:"خمیر دندان",accessoryMen:"آقایان",accessoryWomen:"بانوان"};
 function showCategory(category){
  document.getElementById("categoryView").hidden=true;
  document.getElementById("subView").hidden=true;
  document.getElementById("productView").hidden=true;
+ if(category==="accessories"){
+  document.getElementById("subView").hidden=false;
+  document.getElementById("subTitle").textContent="اکسسوری";
+  document.getElementById("subCards").innerHTML='<div class="category-card" onclick="showCategory(\'accessoryMen\')"><span class="cat-icon">⌚</span><strong>آقایان</strong></div><div class="category-card" onclick="showCategory(\'accessoryWomen\')"><span class="cat-icon">👜</span><strong>بانوان</strong></div>';
+  return;
+ }
  if(category==="beauty"){
   document.getElementById("subView").hidden=false;
   document.getElementById("subTitle").textContent="لوازم آرایشی بهداشتی";
